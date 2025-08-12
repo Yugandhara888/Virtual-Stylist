@@ -1,0 +1,567 @@
+<!-- Virtual Stylist App - Front Page Design with Testimonials, Slider, and Enhanced Chatbox -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Stylist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f9f9f9; /* Light background for the page */
+        }
+    
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    
+        .navbar-brand {
+            font-weight: bold;
+            color: #333;
+        }
+    
+        .navbar-nav .nav-link {
+            color: #555;
+            font-weight: 500;
+            margin-right: 20px;
+        }
+    
+        /* Hero Section */
+        .hero-section {
+            background-image: url('https://www.shutterstock.com/image-vector/abstract-white-background-modern-design-600nw-2478912715.jpg'); /* Replace with actual image */
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+    
+        .hero-section h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+    
+        .hero-section p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+    
+        .btn-primary {
+            background-color: #ff4081;
+            border-color: #ff4081;
+            font-size: 1.2rem;
+            padding: 10px 30px;
+        }
+    
+        /* Features Section (Slider) */
+       /* Why Choose Us Section */
+/* Why Choose Us Section */
+.features-section {
+    background-color: #f0f4f8; /* Light background for distinction */
+    padding: 50px 15px;
+    margin-bottom: 50px; /* Spacing to separate it from other sections */
+}
+
+.features-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #333;
+    font-weight: bold;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    justify-items: center;
+}
+
+.feature-item {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+.feature-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    object-fit: cover;
+}
+
+.feature-item h3 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.feature-item p {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+.feature-item:hover {
+    transform: translateY(-10px);
+}
+
+
+        /* Testimonials Section */
+        /* Our Clients Section */
+.clients-section {
+    background-color: #fff;
+    padding: 50px 15px;
+    margin-bottom: 50px;
+}
+
+.clients-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #333;
+    font-weight: bold;
+}
+
+.clients-wrapper {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.client {
+    width: 45%;
+    text-align: center;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: transform 1s ease, opacity 1s ease;
+}
+
+.client.left {
+    transform: translateX(-100%);
+}
+
+.client.right {
+    transform: translateX(100%);
+}
+
+.client img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    object-fit: cover;
+}
+
+.client p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.client h4 {
+    font-size: 1.5rem;
+    color: #333;
+    font-weight: bold;
+}
+
+
+       /* Testimonials Section */
+
+        /* Video Section */
+        .video-section {
+            padding: 50px 15px;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+    
+        .video-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+    
+        .video-section video {
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+    
+        .video-section video:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+        }
+    
+        /* Card Section */
+        .card-section {
+            padding: 50px 15px;
+        }
+    
+        .card {
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            border: none;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+    
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
+        }
+    
+        /* Footer Section */
+        .footer {
+            background-color: #ffffff;
+            color: #555;
+            text-align: center;
+            padding: 20px 0;
+        }
+    
+        .footer a {
+            color: #ff4081;
+            text-decoration: none;
+        }
+    
+        /* Chatbox Styles */
+        #chatbox {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            height: 400px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+            flex-direction: column;
+        }
+    
+        #chatbox-header {
+            background-color: #ff4081;
+            color: white;
+            padding: 10px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+        }
+    
+        #chatbox-messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: scroll;
+            height: 300px;
+        }
+    
+        #chatbox-input {
+            display: flex;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #ddd;
+        }
+    
+        #chatbox-input input {
+            flex: 1;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+    
+        #chatbox-input button {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-left: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    
+        #chatbox-input button:hover {
+            background-color: #e73773;
+        }
+    
+        #chatbox-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    
+        #chatbox-toggle:hover {
+            background-color: #e73773;
+        }
+    
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .carousel-item img {
+                height: 200px;
+                object-fit: contain;
+            }
+    
+            #chatbox {
+                width: 90%;
+                height: 350px;
+            }
+    
+            .video-section video {
+                height: 200px;
+                object-fit: cover;
+            }
+    
+            .card-section .card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">Virtual Stylist</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#videos">Videos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="text-center">
+            <h1>Discover Your Perfect Style</h1>
+            <p>Get personalized outfit recommendations with ease.</p>
+            <a href="login.html" class="btn btn-primary">Get Started</a>
+
+        </div>
+    </div>
+
+    <!-- Why Choose Us (Grid Layout) -->
+<!-- Why Choose Us (Grid Layout) -->
+<!-- Why Choose Us (Grid Layout with Background) -->
+<div id="features" class="features-section">
+    <div class="container">
+        <h2>Why Choose Us?</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <img src="https://thumbs.dreamstime.com/b/personal-styling-concept-fashion-consultant-showing-her-client-trendy-jacket-clothing-store-free-space-personal-fashion-stylist-156515652.jpg" alt="Personalized Styling">
+                <h3>Personalized Styling</h3>
+                <p>Outfits tailored to your unique preferences and style.</p>
+            </div>
+            <div class="feature-item">
+                <img src="https://www.brainvire.com/blog/wp-content/uploads/2024/08/Use-Cases-and-Benefits-of-AI-Powered-Product-Recommendation.webp" alt="AI Recommendations">
+                <h3>AI Recommendations</h3>
+                <p>Advanced AI suggests outfits you'll love.</p>
+            </div>
+            <div class="feature-item">
+                <img src="https://i.ytimg.com/vi/ykPC0V5YlrE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLC5eAgiFlJZyt7Tm4ff5jPitIZ1MQ" alt="Effortless Experience">
+                <h3>Effortless Experience</h3>
+                <p>Simple, seamless, and stylish journey.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <!-- Testimonials Section -->
+<!-- Our Clients (Grid Layout with Cards) -->
+<!-- Our Clients (Sliding Testimonials) -->
+
+<div id="clients" class="clients-section">
+    <div class="container">
+        <h2>Our Clients</h2>
+        <div class="clients-wrapper">
+            <div class="client left">
+                <img src="https://i.pinimg.com/474x/da/c2/a4/dac2a4f075f7a4d135a37ffa940b079a.jpg" alt="Client 1">
+                <p>"A wonderful experience!"</p>
+                <h4>Client Name 1</h4>
+            </div>
+            <div class="client right">
+                <img src="https://i.pinimg.com/550x/0d/a6/06/0da606b3fbaabbe3a7b5db76b6276c66.jpg" alt="Client 2">
+                <p>"Great service, highly recommend!"</p>
+                <h4>Client Name 2</h4>
+            </div>
+            <div class="client left">
+                <img src="https://d1fufvy4xao6k9.cloudfront.net/images/blog/posts/2023/08/hockerty_business_casual_outfits_for_woman_013a099b_0b8b_43a2_886f_754716f88f1a.jpg" alt="Client 3">
+                <p>"Exceeded my expectations!"</p>
+                <h4>Client Name 3</h4>
+            </div>
+            <div class="client right">
+                <img src="https://cdn.shopify.com/s/files/1/0006/0420/9215/files/modern_cute_teenage_girl_outfits_midi_skirt_1000.jpg?width=3024x&v=1622786455" alt="Client 4">
+                <p>"I love the service!"</p>
+                <h4>Client Name 4</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Video Section -->
+    <div id="videos" class="video-section">
+        <div class="container">
+            <h2>Watch and Learn</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <video controls width="100%">
+                        <source src="https://stylenook.in/assets/banner-video-web.webm" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="col-md-6">
+                    <video controls width="100%">
+                        <source src="https://videocdn.cdnpk.net/videos/e23430b9-bc60-49f3-82b4-a60e8a21791d/horizontal/previews/videvo_watermarked/large.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Section -->
+    <div class="card-section">
+        <div class="container">
+            <h2 class="text-center">Style Inspirations</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://www.heartfelthunt.com/zero1_wp/wp-content/uploads/casual-chic-hh-2-scaled.jpeg" class="card-img-top" alt="Card image">
+                        <div class="card-body">
+                            <h5 class="card-title">Spring Fashion</h5>
+                            <p class="card-text">Explore the latest trends in spring fashion and discover new outfit ideas!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://i.etsystatic.com/26738587/r/il/e9d168/6155236041/il_570xN.6155236041_57fx.jpg" class="card-img-top" alt="Card image">
+                        <div class="card-body">
+                            <h5 class="card-title">Casual Outfits</h5>
+                            <p class="card-text">Comfortable yet chic casual outfits for your daily wear.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="https://www.shutterstock.com/shutterstock/photos/2534984131/display_1500/stock-photo-women-showcasing-gala-dinner-dress-code-modern-and-elegant-black-and-white-outfits-with-green-2534984131.jpg" class="card-img-top" alt="Card image">
+                        <div class="card-body">
+                            <h5 class="card-title">Workwear</h5>
+                            <p class="card-text">Smart and professional outfits for the office.</p>
+                        </div>
+                        
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="footer">
+        <p>&copy; 2025 Virtual Stylist. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+    </div>
+
+    <!-- Chatbox -->
+    <div id="chatbox">
+        <div id="chatbox-header">Chat with Us</div>
+        <div id="chatbox-messages">
+            <!-- Messages will be dynamically inserted here -->
+        </div>
+        <div id="chatbox-input">
+            <input type="text" id="chat-input" placeholder="Type your message...">
+            <button id="send-message">Send</button>
+        </div>
+    </div>
+
+    <!-- Chatbox Toggle Button -->
+    <button id="chatbox-toggle">💬</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Toggle Chatbox Visibility
+        const chatbox = document.getElementById('chatbox');
+        const chatboxToggle = document.getElementById('chatbox-toggle');
+        const sendMessageButton = document.getElementById('send-message');
+        const chatInput = document.getElementById('chat-input');
+        const chatboxMessages = document.getElementById('chatbox-messages');
+
+        chatboxToggle.addEventListener('click', () => {
+            chatbox.style.display = (chatbox.style.display === 'none' || chatbox.style.display === '') ? 'flex' : 'none';
+        });
+
+        sendMessageButton.addEventListener('click', () => {
+            const message = chatInput.value.trim();
+            if (message) {
+                const newMessage = document.createElement('p');
+                newMessage.textContent = message;
+                chatboxMessages.appendChild(newMessage);
+                chatInput.value = '';
+                chatboxMessages.scrollTop = chatboxMessages.scrollHeight; // Scroll to bottom
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+<script>
+
+    // Function to handle the intersection observer callback
+function handleIntersection(entries, observer) {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const client = entry.target;
+            client.style.opacity = '1';
+            client.style.transform = 'translateX(0)';
+            observer.unobserve(client);
+        }
+    });
+}
+
+// Create an intersection observer
+const observer = new IntersectionObserver(handleIntersection, {
+    threshold: 0.5 // Trigger when 50% of the element is in view
+});
+
+// Select all client elements
+const clients = document.querySelectorAll('.client');
+
+// Observe each client element
+clients.forEach(client => {
+    observer.observe(client);
+});
+
+</script>
